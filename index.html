@@ -676,6 +676,22 @@ body[data-view]{background-color:var(--bg)!important}
 .sg-note{margin:0;font-size:12.5px;color:var(--muted)}
 </style>
 
+<style>
+/* Slim header (DESIGN.md §5, Ryan 2026-12-19): one line (name + date | practice logo in the middle | tools),
+   then the header buttons in a row under it. Phones (640px and narrower) are unchanged. */
+html,body{overflow-x:clip}
+@media (min-width:641px){
+  html .hbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;grid-template-areas:"title logo tools1" "tools2 tools2 tools2"!important;align-items:center!important;column-gap:16px!important;row-gap:8px!important}
+  html .hbar .brand{grid-area:logo!important;justify-self:center!important;align-self:center!important}
+  html .hbar .brand .logo img{height:42px!important;width:auto!important}
+  html .hbar .title-row{grid-area:title!important;justify-self:start!important;display:flex!important;flex-direction:row!important;align-items:baseline!important;text-align:left!important;gap:14px!important;min-width:0}
+  html .hbar .title-row h1{font-size:24px!important}
+  html .hbar .hdr-tools{display:contents!important}
+  html .hbar .hdr-row{grid-area:tools1!important;justify-self:end!important;align-self:center!important}
+  html .hbar .hdr-row2{grid-area:tools2!important;justify-self:stretch!important;align-self:auto!important;display:flex!important;justify-content:flex-start!important;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+}
+@media (min-width:641px) and (max-width:1023.98px){html .hbar .brand{display:none!important}html .hbar{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"title tools1" "tools2 tools2"!important}}
+</style>
 </head>
 <body>
 <div id="signin" hidden><div class="sg-card"><div class="sg-brand"><h1>Office Tasks</h1><p>Toledo Dental Care</p></div>
