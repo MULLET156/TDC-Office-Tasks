@@ -1,5 +1,7 @@
 # TDC Office Tasks
 
+> **Moved (2026-12-24).** Office Tasks now lives in the Dental Dashboard (Dental Office Suite module `tasks`). This site shows where to go and saves nothing. Its data stays here read-only for 30 days (add `?old` to the address). To undo the move, revert pull requests #33 and #34.
+
 *(Called the Maintenance Tracker until December 2026; the repo was TDC-Maintenance-Tracker.)*
 
 Daily, weekly, monthly, quarterly and yearly recurring office tasks for Toledo Dental Care, plus a Downtime list for slow days, with a shared completion log. Staff sign in with one office password; tasks, the log and settings are stored in a MySQL database on Hostinger.
