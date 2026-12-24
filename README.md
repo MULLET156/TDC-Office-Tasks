@@ -1,6 +1,6 @@
 # TDC Office Tasks
 
-> **Moved (2026-12-24).** Office Tasks now lives in the Dental Dashboard (Dental Office Suite module `tasks`). This site shows where to go and saves nothing. Its data stays here read-only for 30 days (add `?old` to the address). To undo the move, revert pull requests #33 and #34.
+> **Retired (2026-12-24). This repo is archived.** Office Tasks now lives in the Dental Dashboard (Dental Office Suite module `tasks`, in MULLET156/dental-office-suite). Every task, log entry and setting was moved there and checked first. The Hostinger site and its database were then deleted, and https://tasks.toledodentalcare.app now forwards to the Dashboard (a Cloudflare redirect rule). This code is kept for reference only.
 
 *(Called the Maintenance Tracker until December 2026; the repo was TDC-Maintenance-Tracker.)*
 
