@@ -36,6 +36,21 @@ function fail(int $code, string $error, string $message): void {
 /* Office Tasks moved into the Dental Dashboard on 2026-12-24 (dental-office-suite modules/tasks). */
 const TASKS_MOVED = true;
 
+/* A page saved by a browser before the move still shows the old app. Unless it's the ?old view, every call
+   answers "moved", so that page says where to go instead of failing quietly. */
+if (TASKS_MOVED) {
+    $ref = (string)($_SERVER['HTTP_REFERER'] ?? '');
+    $q = (string)parse_url($ref, PHP_URL_QUERY);
+    if (!preg_match('/(^|&)old(=|&|$)/', $q)) {
+        $movedMsg = 'Office Tasks has moved to the Dental Dashboard: in the office, office.toledodentalcare.app:3443 (Office Tasks). Nothing is saved here anymore. Reload this page.';
+        $raw = json_decode((string)file_get_contents('php://input'), true);
+        $mop = is_array($raw) ? (string)($raw['op'] ?? '') : '';
+        if ($mop === 'status') fail(503, 'not_configured', $movedMsg);
+        if ($mop === 'login') fail(403, 'moved', $movedMsg);
+        fail(401, 'signed_out', $movedMsg);
+    }
+}
+
 /* ---------- configuration ---------- */
 if (!store_config()) {
     fail(500, 'not_configured', 'The tracker is not set up yet: create config.php from config.sample.php.');
