@@ -2,7 +2,7 @@
 
 (Renamed from "Maintenance Tracker" on 2026-12-12; the repo was TDC-Maintenance-Tracker.)
 
-**Moved 2026-12-24:** staff now use the Office Tasks module in the Dental Office Suite (`dental-office-suite/modules/tasks`). This app only shows "Office Tasks has moved" (`TASKS_MOVED` in api.php) and saves nothing; its data stays read-only (`?old`) for 30 days, then the site can be retired. Don't add features here. Equipment and the sterilization log are built in the module.
+**Retired 2026-12-24 (repo archived):** staff use the Office Tasks module in the Dental Office Suite (`dental-office-suite/modules/tasks`). The Hostinger site and database were deleted after the data moved; tasks.toledodentalcare.app forwards to the Dashboard. Nothing more is done here; work goes in the module.
 
 This app is part of Toledo Dental Care's office apps and shares one look with the Lab Tracker, Supply Room, Office Tasks and the TDC Office suite.
 
