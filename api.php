@@ -33,6 +33,9 @@ function fail(int $code, string $error, string $message): void {
     out($code, ['ok' => false, 'error' => $error, 'message' => $message]);
 }
 
+/* Office Tasks moved into the Dental Dashboard on 2026-12-24 (dental-office-suite modules/tasks). */
+const TASKS_MOVED = true;
+
 /* ---------- configuration ---------- */
 if (!store_config()) {
     fail(500, 'not_configured', 'The tracker is not set up yet: create config.php from config.sample.php.');
@@ -162,6 +165,12 @@ try {
     }
 
     if (!signed_in()) fail(401, 'signed_out', 'Please sign in again.');
+
+    // Office Tasks moved into the Dental Dashboard (Ryan, 2026-12-24). This copy keeps its data for 30 days,
+    // read-only, so nothing logged here could be missed. To switch it back on, set TASKS_MOVED to false.
+    if (TASKS_MOVED && in_array($op, ['batch', 'set', 'add', 'update', 'delete'], true)) {
+        fail(403, 'moved', 'Office Tasks has moved to the Dental Dashboard. Nothing is saved here anymore.');
+    }
 
     switch ($op) {
         case 'tiletoken': {

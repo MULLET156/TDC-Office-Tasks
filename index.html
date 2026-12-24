@@ -694,6 +694,25 @@ html,body{overflow-x:clip}
 </style>
 </head>
 <body>
+<!-- Office Tasks moved into the Dental Dashboard (Ryan, 2026-12-24). This page shows where to go; nothing can be saved
+     here anymore (api.php TASKS_MOVED). Add ?old to the address to look at the old, read-only copy. -->
+<style>
+#moved{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:var(--bg,#f6f7f8);color:var(--ink,#1d2a2e);font-family:var(--tdc-font,system-ui),system-ui,sans-serif}
+#moved .mv-card{max-width:520px;width:100%;background:var(--card,#fff);border:1px solid var(--line,#d9e0e3);border-radius:16px;padding:28px 24px;box-shadow:0 8px 30px rgba(0,0,0,.08);text-align:center}
+#moved h1{margin:0 0 8px;font-size:26px}
+#moved p{margin:0 0 18px;line-height:1.5;font-size:16px}
+#moved a.mv-go{display:block;min-height:48px;padding:13px 16px;line-height:1.35;box-sizing:border-box;border-radius:12px;background:#0E6B73;color:#fff;font-weight:700;font-size:17px;text-decoration:none;margin:0 0 10px}
+#moved a.mv-away{display:block;min-height:44px;padding:11px 16px;line-height:1.35;box-sizing:border-box;border-radius:12px;border:1.5px solid #0E6B73;color:#0E6B73;font-weight:600;text-decoration:none}
+#moved small{display:block;margin-top:16px;color:var(--muted,#5b6b70)}
+</style>
+<div id="moved" role="main" hidden><div class="mv-card">
+<h1>Office Tasks has moved</h1>
+<p>It's now in the <strong>Dental Dashboard</strong>, with your usual Dashboard login. All tasks and the log came along. Nothing can be saved here anymore.</p>
+<a class="mv-go" href="https://office.toledodentalcare.app:3443/m/tasks/">Open Office Tasks in the Dashboard</a>
+<a class="mv-away" href="https://remote.toledodentalcare.app:3443/m/tasks/">Away from the office (Tailscale)</a>
+<small>Update your bookmark or home-screen shortcut to the Dashboard.</small>
+</div></div>
+<script>(function(){if(!/(^|[?&])old(=|&|$)/.test(location.search.slice(1))){var m=document.getElementById("moved");m.hidden=false;document.title="Office Tasks has moved";}})();</script>
 <div id="signin" hidden><div class="sg-card"><div class="sg-brand"><h1>Office Tasks</h1><p>Toledo Dental Care</p></div>
   <form id="signinForm" autocomplete="on"><label for="signinPw">Office password</label><input type="password" id="signinPw" name="password" autocomplete="current-password" required><button class="btn primary" type="submit">Sign in</button></form>
   <p id="signinMsg" role="alert"></p><p class="sg-note">This device stays signed in for 90 days. Sign out under Setup.</p></div></div>
